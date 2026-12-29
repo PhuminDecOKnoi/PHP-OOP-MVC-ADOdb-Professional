@@ -1,0 +1,21 @@
+{
+  "name": "phumindecoknoi/php-oop-mvc-adodb-professional",
+  "description": "PHP OOP and MVC with ADOdb - annotated educational examples",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "~8.5.0",
+    "ext-mysqli": "*",
+    "adodb/adodb-php": "^5.22.12"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^13.5",
+    "phpstan/phpstan": "^2.1"
+  },
+  "autoload": {"psr-4": {"App\\": "app/"}},
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse --no-progress",
+    "labs": "php examples/run-all.php"
+  }
+}
