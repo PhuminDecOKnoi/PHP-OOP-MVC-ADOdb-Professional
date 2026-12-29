@@ -79,7 +79,10 @@ jobs:
           curl --fail --silent 'http://127.0.0.1:8080/profile.php?id=2' > /tmp/profile-xss.html
           grep -Fq 'Escaping &amp; Test' /tmp/profile-xss.html
           grep -Fq '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/profile-xss.html
-          ! grep -Fq '<script>' /tmp/profile-xss.html
+          if grep -Fq '<script>' /tmp/profile-xss.html; then
+            echo 'Unescaped HTML found in profile output' >&2
+            exit 1
+          fi
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=999')" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=0')" = 400
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=%27%20OR%201%3D1')" = 400
