@@ -1,4 +1,4 @@
-# Coding Laboratory — PHP OOP + MVC + ADOdb
+# Coding Laboratory — PHP OOP + MVC + ADOdb + Smarty
 
 อ่านคู่กับ [หลักสูตร 30 บท](CURRICULUM.md) และ [ADOdb Reference Manual](https://adodb.org/dokuwiki/doku.php?id=v5:reference:reference_index)
 
@@ -56,6 +56,10 @@ public function find(int $id): ?Profile
 
 ดู [โค้ดจริง: AdoProfileRepository.php](../app/Repositories/AdoProfileRepository.php) และ [official getRow API](https://adodb.org/dokuwiki/doku.php?id=v5:reference:connection:getrow)
 
+## Coding example: Smarty View
+
+Controller ส่งข้อมูลให้ [SmartyView](../app/Views/SmartyView.php) ผ่าน `renderProfiles()`; template แยกเป็น [layout.tpl](../app/Views/templates/layout.tpl) และ [profiles.tpl](../app/Views/templates/profiles.tpl). ดู [Smarty Integration Guide](SMARTY.md) สำหรับโค้ด, API, security และการทดสอบ.
+
 ## Coding example: CRUD
 
 ```php
@@ -91,7 +95,9 @@ checkDb($db->execute('DELETE FROM profiles WHERE id = ?', [$id]), 'Delete');
 | [AdoProfileRepository.php](../app/Repositories/AdoProfileRepository.php) | ADOdb queries and mapping |
 | [ProfileService.php](../app/Services/ProfileService.php) | Application service |
 | [ProfileController.php](../app/Controllers/ProfileController.php) | Controller |
-| [profiles.php](../app/Views/profiles.php) | HTML View escaping |
+| [SmartyFactory.php](../app/Core/SmartyFactory.php) | Template engine config, private compile/cache dirs, auto-escape |
+| [SmartyView.php](../app/Views/SmartyView.php) | Assign data / render HTML |
+| [layout.tpl](../app/Views/templates/layout.tpl), [profiles.tpl](../app/Views/templates/profiles.tpl) | Smarty template inheritance and presentation |
 | [index.php](../public/index.php) | Front Controller / GET endpoints |
 
 ## Source code per lesson
@@ -110,7 +116,7 @@ checkDb($db->execute('DELETE FROM profiles WHERE id = ?', [$id]), 'Delete');
 | 10 | [10-errors-and-debugging.php](../examples/10-errors-and-debugging.php) | Executable CLI lab |
 | 11 | [11-oop-domain-model.php](../examples/11-oop-domain-model.php) | Executable CLI lab |
 | 12 | [12-database-service-di.php](../examples/12-database-service-di.php) | Executable CLI lab |
-| 13 | [13-mvc-controller-view.php](../examples/13-mvc-controller-view.php) | Executable CLI lab |
+| 13 | [13-mvc-controller-view.php](../examples/13-mvc-controller-view.php), [Smarty templates](../app/Views/templates/) | Executable MVC/Smarty CLI lab |
 | 14 | [14-validation-and-csrf.php](../examples/14-validation-and-csrf.php) | CLI simulation only — not an HTTP form |
 | 15 | [15-repository-and-service.php](../examples/15-repository-and-service.php) | Executable CLI lab |
 | 16 | [16-transactions.php](../examples/16-transactions.php) | Executable CLI lab |
@@ -123,7 +129,7 @@ checkDb($db->execute('DELETE FROM profiles WHERE id = ?', [$id]), 'Delete');
 | 23 | [23-active-record.php](../examples/23-active-record.php) | Read-only Active Record; requires schema.sql |
 | 24 | [24-stored-procedure.sql](../examples/24-stored-procedure.sql) | Optional manual MySQL lab — not CI tested |
 | 25 | [25-application-security.php](../examples/25-application-security.php) | Security primitives only; full auth not implemented |
-| 26 | [Unit Test](../tests/ProfileServiceTest.php), [Integration Test](../tests/RepositoryIntegrationTest.php) | PHPUnit |
+| 26 | [Unit Test](../tests/ProfileServiceTest.php), [Integration Test](../tests/RepositoryIntegrationTest.php), [Smarty View Test](../tests/SmartyViewTest.php) | PHPUnit |
 | 27 | [phpstan.neon](../phpstan.neon) | Static analysis configuration |
 | 28 | [CI workflow](../.github/workflows/ci.yml) | Lint, runtime labs, test, HTTP checks |
 | 29 | [Front Controller](../public/index.php) | Read-only HTML and JSON endpoints; not full REST CRUD |

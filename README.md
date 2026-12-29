@@ -1,29 +1,33 @@
-# PHP OOP, MVC & ADOdb — Professional Database Application Engineering
+# PHP OOP, MVC, ADOdb & Smarty — Professional Database Application Engineering
 
 **Professional Edition 2027 | หลักสูตรเรียนรู้ด้วยตนเองภาษาไทย**
 
 ![PHP baseline](https://img.shields.io/badge/PHP-8.5.x-777BB4?logo=php&logoColor=white)
 ![ADOdb baseline](https://img.shields.io/badge/ADOdb-5.22.12-5C469C)
+![Smarty baseline](https://img.shields.io/badge/Smarty-5.9.5-F2C72B)
 ![Course plan](https://img.shields.io/badge/Curriculum-30_lessons-168A68)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-Coding_starter-yellow)
 
-หลักสูตรการพัฒนา Web Application และ Database Engineering แบบ Object-Oriented Programming (OOP), Model–View–Controller (MVC), ADOdb และ MySQL ตั้งแต่พื้นฐานการเชื่อมต่อฐานข้อมูล จนถึงการออกแบบ Repository, Transactions, Application Security, Automated Testing และ CI/CD
+หลักสูตรการพัฒนา Web Application และ Database Engineering แบบ Object-Oriented Programming (OOP), Model–View–Controller (MVC), ADOdb, Smarty Template Engine และ MySQL ตั้งแต่พื้นฐานการเชื่อมต่อฐานข้อมูล จนถึงการออกแบบ Repository, Transactions, Application Security, Automated Testing และ CI/CD
 
-> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทและชุด Coding Starter (24 PHP labs, optional SQL, MVC read-only app, PHPUnit/PHPStan และ CI) แล้ว บทเรียนเต็มและ capstone ยังอยู่ในแผนการพัฒนา ให้ตรวจสอบผล CI จาก Actions
+> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทและชุด Coding Starter (24 PHP labs, optional SQL, MVC read-only app with Smarty, PHPUnit/PHPStan และ CI) แล้ว บทเรียนเต็มและ capstone ยังอยู่ในแผนการพัฒนา ให้ตรวจสอบผล CI จาก Actions
 
 ## เริ่มเรียน
 
 - [แผนหลักสูตรฉบับเต็ม — Curriculum](docs/CURRICULUM.md): Learning Outcomes, 30 บท, lab, official documentation mapping, assessment, quality gates และ release roadmap
 - [PHP Modern Learning](https://github.com/PhuminDecOKnoi/PHP-Modern-Learning-Ver.1): พื้นฐาน PHP ก่อนเข้าสู่หลักสูตรเฉพาะทาง
 - [ADOdb Official User Guide](https://adodb.org/dokuwiki/doku.php?id=v5:userguide:userguide_index)
+- [Smarty 5 Official Documentation](https://smarty-php.github.io/smarty/stable/) · [Smarty 3 Manual (legacy)](https://www.smarty.net/docs/en/)
 - [ADOdb Reference Manual](https://adodb.org/dokuwiki/doku.php?id=v5:reference:reference_index)
 
 ## Coding — Source Code บน GitHub
 
 - [Coding Laboratory: คำอธิบายและลิงก์โค้ดตามบท](docs/CODING.md)
 - [PHP executable examples](examples/) — 24 lab scripts พร้อม Comment ภาษาไทย
-- [Application MVC](app/) — Model, Repository, Service, Controller, View
+- [Application MVC](app/) — Model, Repository, Service, Controller และ Smarty View
+- [Smarty templates](app/Views/templates/) — `.tpl`, template inheritance และ HTML auto-escaping
+- [Smarty Integration Guide](docs/SMARTY.md) — API, ตัวอย่าง Coding และ security
 - [Front Controller](public/index.php) — read-only HTML/JSON
 - [SQL schema](database/schema.sql) · [PHPUnit tests](tests/) · [CI workflow](.github/workflows/ci.yml)
 
@@ -38,7 +42,8 @@
 | กลุ่มเป้าหมาย | Beginner ที่มี PHP/SQL เบื้องต้น ถึง Intermediate ที่ต้องการพัฒนาสู่ Professional |
 | Database | MySQL 8.4 LTS (lab baseline), MySQLi + mysqlnd, SQLite lab เสริม |
 | Architecture | OOP, MVC, Dependency Injection, Repository, Service Layer |
-| Quality tools (planned) | Composer, PHPUnit, PHPStan, GitHub Actions |
+| View Engine | Smarty 5.9.5+ (5.x), HTML template inheritance, auto-escape |
+| Quality tools | Composer, PHPUnit, PHPStan, GitHub Actions |
 
 ## Learning Path — 30 Lessons
 
@@ -56,8 +61,8 @@
 | | 10 | Error Handling & Exceptions |
 | 3 — OOP / MVC | 11 | PHP OOP & Domain Model |
 | | 12 | Database Service & Dependency Injection |
-| | 13 | MVC, Router & Front Controller |
-| | 14 | MVC CRUD Forms & Validation |
+| | 13 | MVC, Router, Front Controller & Smarty Templates |
+| | 14 | MVC CRUD Forms, Smarty & Validation |
 | | 15 | Repository & Service Layer |
 | 4 — Database Engineering | 16 | Transactions |
 | | 17 | Concurrency & Data Integrity |
@@ -88,8 +93,11 @@ flowchart TD
   I --> A[ADOdb Repository Adapter]
   A --> D[ADOdb Connection]
   D --> M[(MySQL via MySQLi)]
-  C --> V[View / JSON]
-  V --> B
+  C --> V[Smarty View Adapter]
+  V --> T[Smarty .tpl layout and page]
+  T --> B
+  C --> J[JSON response]
+  J --> B
 ```
 
 ## Capstone — Professional Profile & Personnel Registry
@@ -103,12 +111,14 @@ flowchart TD
 - [ ] จัดทำบทเรียนเต็มและ executable coverage ทุกหัวข้อ
 - [x] สร้าง Schema, MVC read-only starter และ test fixtures
 - [ ] สร้าง full MVC capstone
-- [ ] ตรวจ PHP lint, PHPUnit, PHPStan, Composer audit และ CI
+- [x] กำหนด Smarty เป็น View Engine พร้อม automated rendering/XSS tests และ CI workflow
 - [ ] Release v1.0.0 หลังผ่าน quality gates
 
 ## Baseline & compatibility
 
 เว็บไซต์ทางการ ADOdb ระบุ 5.22.12 เป็น stable release ในรอบการจัดทำแผน และรองรับ PHP 8.5; โปรดตรวจ [Compatibility Status](https://adodb.org/dokuwiki/doku.php?id=v5:php_compatibility_status) และ [official releases](https://github.com/ADOdb/ADOdb/releases) ก่อนติดตั้งจริง. PHP 8.6 / ADOdb v6 เป็นหัวข้อทดลองจนกว่าจะยืนยัน compatibility.
+
+Smarty 5.9.5 เป็น stable baseline ที่ตรวจจาก [official release](https://github.com/smarty-php/smarty/releases/tag/v5.9.5) (29 ธันวาคม 2026); `^5.9.5` อนุญาต bug/security fixes ภายใน major 5. ตรวจ CI และ `composer audit` ก่อน deploy. ไม่เก็บ generated templates หรือ cache ใน Git.
 
 ## Author & License
 

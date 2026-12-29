@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Controllers\ProfileController;
 use App\Core\Database;
+use App\Core\SmartyFactory;
 use App\Repositories\AdoProfileRepository;
 use App\Services\ProfileService;
+use App\Views\SmartyView;
 
 // Front Controller: จุดเข้า Application; ให้ web root ชี้เฉพาะ public/
 require dirname(__DIR__) . '/vendor/autoload.php';
@@ -35,7 +37,9 @@ try {
     $db = Database::connect();
     $repository = new AdoProfileRepository($db);
     $service = new ProfileService($repository);
-    $controller = new ProfileController($service);
+    // Dependency Injection: PHP Controller ไม่สร้าง Template Engine เอง
+    $view = new SmartyView(SmartyFactory::create());
+    $controller = new ProfileController($service, $view);
 
     if (is_int($id)) {
         $controller->show($id);

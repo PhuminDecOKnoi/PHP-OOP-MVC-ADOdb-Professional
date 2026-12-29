@@ -1,4 +1,4 @@
-name: PHP ADOdb Coding Checks
+name: PHP ADOdb Smarty Coding Checks
 on:
   push:
     branches: [main]
@@ -55,6 +55,9 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:8080/ > /tmp/adodb-index.html
           grep -q 'สมชาย ตัวอย่าง' /tmp/adodb-index.html
+          grep -q '<title>ADOdb MVC — Profile Directory</title>' /tmp/adodb-index.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/app/Views/templates/profiles.tpl')" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/var/smarty/compile/')" = 404
           curl --fail --silent 'http://127.0.0.1:8080/?id=1' | php -r '$x=json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR); exit($x["id"] === 1 ? 0 : 1);'
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=999')" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=0')" = 400

@@ -1,4 +1,4 @@
-# PHP OOP, MVC & ADOdb — Professional Database Application Engineering 2027
+# PHP OOP, MVC, ADOdb & Smarty — Professional Database Application Engineering 2027
 
 > หลักสูตรเรียนรู้ด้วยตนเองภาษาไทย: จากการเชื่อมต่อฐานข้อมูลสู่การออกแบบ Web Application ที่ทดสอบและบำรุงรักษาได้
 
@@ -17,7 +17,7 @@
 1. อธิบายความต่างของ ADOdb, PDO, MySQLi, database driver, Model, Repository และ Active Record
 2. จัดการ Composer/PSR-4, configuration, secret management และการเชื่อมต่อที่ปลอดภัย
 3. ใช้งาน Connection Object, Recordset Object, parameter binding, CRUD และ pagination อย่างถูกต้อง
-4. ออกแบบ Model และ Repository แบบ Dependency Injection โดยไม่ให้ View/Controller เรียก SQL โดยตรง
+4. ออกแบบ Model และ Repository แบบ Dependency Injection โดยไม่ให้ View/Controller เรียก SQL โดยตรง; ใช้ Smarty Template Engine แยก HTML ออกจาก PHP logic
 5. จัดการ transaction, rollback, constraints, errors, concurrency และ schema migration
 6. ใช้ metadata, portable SQL, caching, stored procedures และ multi-database connections โดยเข้าใจข้อจำกัดของ Driver
 7. ทดสอบ unit/integration/HTTP, วิเคราะห์ static code, สร้าง GitHub Actions และเก็บหลักฐาน regression
@@ -29,6 +29,7 @@
 |---|---|---|
 | PHP | 8.5.x | ตรวจ support และแพตช์ล่าสุดก่อนจัดทำ release |
 | ADOdb | 5.22.12 ในสาย 5.x | เว็บไซต์ทางการระบุ stable 5.22.12 ณ การตรวจรอบนี้; v6 เป็น development track |
+| Smarty | 5.9.5 (สาย 5.x) | Template Engine สำหรับ View; ตรวจ stable, composer audit และ compatibility ก่อน release |
 | MySQL | 8.4 LTS | เลือกเป็น lab server; ไม่ได้อ้างว่าเป็น MySQL เวอร์ชันล่าสุด |
 | Database driver | MySQLi + mysqlnd | ต้องติดตั้ง PHP extension; ADOdb ไม่แทน native driver |
 | Secondary engine | SQLite; PostgreSQL เป็น lab เสริม | ไม่ถือว่า portable จนกว่าจะทดสอบแต่ละ engine |
@@ -40,7 +41,7 @@
 คำสั่งติดตั้งเบื้องต้น (สำหรับโครงการฝึกที่มี composer.json หรือเริ่มต้นสร้าง package ใหม่):
 
 ```bash
-composer require "adodb/adodb-php:^5.22.12"
+composer require "adodb/adodb-php:^5.22.12" "smarty/smarty:^5.9.5"
 ```
 
 หากต้องจำกัดเฉพาะสาย PHP 8.5 ใน lab ให้ใช้ constraint `~8.5.0` แทนการอ้างว่า `^8.5` จำกัดเฉพาะ 8.5; ติดตาม Composer.lock ของแอป และบันทึกผล version audit ใน docs/VERSION-AUDIT.md
@@ -59,15 +60,20 @@ flowchart TD
   A --> D[ADOdb connection]
   D --> X[MySQLi + mysqlnd]
   X --> DB[(MySQL)]
-  C --> V[View]
-  V --> B
+  C --> V[Smarty View adapter]
+  V --> T[Smarty .tpl layout and page]
+  T --> B
+  C --> J[JSON response]
+  J --> B
 ```
 
 Model ไม่เท่ากับ ADOdb: Model เก็บข้อมูล/กฎของโดเมน; ADOdb เป็นชั้นเข้าถึงฐานข้อมูล ทางเลือกเริ่มต้นคือ Model เรียก ADOdb โดยตรงผ่าน Dependency Injection แล้วค่อยแยก Repository และ Service เมื่อความซับซ้อนสูงขึ้น
 
+View ใช้ Smarty โดยรับข้อมูลที่ Controller ส่งให้เท่านั้น: `assign()`, `fetch()`, `.tpl`, `{extends}`, `{block}`, `{foreach}`, HTML auto-escaping; compile/cache อยู่ใน `var/smarty/` นอก `public/`. ดู [Smarty Integration Guide](SMARTY.md).
+
 ## 4. Curriculum — 30 บท
 
-รหัสเอกสาร [A01]–[A24] และ [P01]–[P09] อยู่ในส่วน Sources ท้ายไฟล์ แต่ละบทต้องมี learning outcomes, API card, annotated code, lab, expected output, negative test, checkpoint และลิงก์อ้างอิงตรงหัวข้อ ผู้เรียนควรเปิดเอกสารทางการคู่กับบทเรียนเสมอ
+รหัสเอกสาร [A01]–[A24], [P01]–[P09] และ [S01]–[S04] อยู่ในส่วน Sources ท้ายไฟล์ แต่ละบทต้องมี learning outcomes, API card, annotated code, lab, expected output, negative test, checkpoint และลิงก์อ้างอิงตรงหัวข้อ ผู้เรียนควรเปิดเอกสารทางการคู่กับบทเรียนเสมอ
 
 ### Phase 1 — Foundations (01–05) | 10 ชั่วโมง
 
@@ -95,8 +101,8 @@ Model ไม่เท่ากับ ADOdb: Model เก็บข้อมูล
 |---|---|---|---|
 | 11 `11-oop-domain-model.md` | class, object, constructor, visibility, type, readonly, interface และ domain entity | สร้าง Profile entity ที่ validate ข้อมูลและมี unit tests | P01 |
 | 12 `12-database-service-di.md` | Database connection factory, dependency injection และ interface segregation | ส่ง connection เข้า repository; ทดสอบด้วย fake port ไม่ใช้ global singleton | A02, A04, P01, P03 |
-| 13 `13-mvc-front-controller.md` | Front Controller, Router, Controller, View, HTTP status, output escaping | GET list/detail; invalid ID และ 404; XSS escape test | P01, P03, P06 |
-| 14 `14-mvc-crud-forms.md` | POST/Redirect/GET, validation, CSRF, forms, error presentation | สร้าง/แก้ไข/ลบผ่าน form; ปฏิเสธ CSRF และ invalid input | A08, P06 |
+| 13 `13-mvc-front-controller.md` | Front Controller, Router, Controller, Smarty View; assign(), fetch(), .tpl, inheritance, foreach, output escaping | GET list/detail; invalid ID และ 404; XSS escape test | P01, P03, P06, S01, S02, S03 |
+| 14 `14-mvc-crud-forms.md` | POST/Redirect/GET, validation, CSRF, Smarty form template, error presentation | สร้าง/แก้ไข/ลบผ่าน form; ปฏิเสธ CSRF และ invalid input | A08, P06, S01, S04 |
 | 15 `15-repository-and-service.md` | Repository interface, ADOdb adapter, application service, mapping, separation of concerns | ย้าย SQL ออกจาก Controller; unit tests ไม่ต้องพึ่ง DB | A04, P01, P03 |
 
 ### Phase 4 — Reliable Database Engineering (16–20) | 10 ชั่วโมง
@@ -147,7 +153,7 @@ Model ไม่เท่ากับ ADOdb: Model เก็บข้อมูล
 | 2 | 04–06: schema, query, fetch |
 | 3 | 07–09: parameter binding, CRUD, paging |
 | 4 | 10–12: errors, OOP, DI |
-| 5 | 13–15: MVC / forms / repository |
+| 5 | 13–15: MVC / Smarty templates / forms / repository |
 | 6 | 16–18: transactions, concurrency, metadata |
 | 7 | 19–21: DDL, portability, multiple databases |
 | 8 | 22–24: caching, Active Record, advanced driver/procedure |
@@ -212,7 +218,7 @@ Snippet นี้เป็นตัวอย่าง design ที่ต้อ�
 - Entities: profiles, departments, users, roles (หรือ role mapping), audit_logs
 - Features: profile CRUD, department search/filter/pagination, authentication, role/owner authorization, validation, JSON API, audit events
 - Transaction: การแก้ไขข้อมูลสำคัญและ audit entry เป็น transaction เดียวกันสำหรับ InnoDB
-- Architecture: Front Controller → Router → Controller → Service → Repository → ADOdb → Database
+- Architecture: Front Controller → Router → Controller → Service → Repository → ADOdb → Database; Controller → Smarty View Adapter → `.tpl` → Browser
 - Deliverables: ERD, schema migrations, sample data, env example, tests, CI evidence, README, threat model, migration guide, changelog
 - Deployment: local/staging guide; web root public/, error display off, credentials outside repository, TLS and least privilege; backup/restore exercise
 - Scope exclusions: ไม่ถือว่าเป็น HRIS production; ไม่เก็บข้อมูลอ่อนไหวจริง; ไม่อ้างรับรอง security หรือกำลังรองรับโหลดจนมีหลักฐาน
@@ -237,6 +243,7 @@ PHP-OOP-MVC-ADOdb-Professional/
 │   └── workflows/ci.yml
 ├── docs/
 │   ├── CURRICULUM.md
+│   ├── SMARTY.md
 │   ├── VERSION-AUDIT.md
 │   ├── REFERENCE.md
 │   ├── ARCHITECTURE.md
@@ -259,7 +266,8 @@ PHP-OOP-MVC-ADOdb-Professional/
 │   ├── Services/
 │   ├── Controllers/
 │   ├── Middleware/
-│   └── Views/
+│   └── Views/ (SmartyView.php + templates/*.tpl)
+├── var/smarty/ (generated, ignored; never public)
 ├── config/
 ├── database/
 │   ├── migrations/
@@ -335,6 +343,10 @@ License proposal: MIT สำหรับโค้ดและเนื้อห�
 | P07 | [PHPUnit documentation](https://docs.phpunit.de/) |
 | P08 | [PHPStan getting started](https://phpstan.org/user-guide/getting-started) |
 | P09 | [GitHub Actions documentation](https://docs.github.com/en/actions) |
+| S01 | [Smarty 5 official manual](https://smarty-php.github.io/smarty/stable/) |
+| S02 | [Configuring Smarty](https://smarty-php.github.io/smarty/stable/api/configuring/) |
+| S03 | [Template inheritance](https://smarty-php.github.io/smarty/5.x/api/inheritance/) |
+| S04 | [HTML auto-escaping](https://smarty-php.github.io/smarty/stable/programmers/api-variables/variable-escape-html/) |
 
 Main official index: [ADOdb User Guide](https://adodb.org/dokuwiki/doku.php?id=v5:userguide:userguide_index). หัวข้อ Date/Time library ที่เว็บไซต์ทางการติดป้าย deprecated ไม่ใช้เป็น baseline ใหม่ แนะนำ PHP DateTimeImmutable แทน; optional Session, AXMLS, extended driver และ performance components ต้องทดสอบ/เลือกการ include ตามเอกสาร
 
