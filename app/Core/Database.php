@@ -34,8 +34,9 @@ final class Database
         }
 
         // ADOdb แนะนำ setConnectionParameter() ก่อน connect() สำหรับ MySQLi
-        $db->setConnectionParameter(MYSQLI_SET_CHARSET_NAME, 'utf8mb4');
-        $db->setConnectionParameter('port', $port);
+        // API PHPDoc รับ string; mysqli driver รองรับ numeric string สำหรับ option และ port
+        $db->setConnectionParameter((string) MYSQLI_SET_CHARSET_NAME, 'utf8mb4');
+        $db->setConnectionParameter('port', (string) $port);
 
         // ห้ามเปิด debug ใน production เพราะอาจแสดง SQL/ข้อมูลสำคัญ
         $db->debug = false;
