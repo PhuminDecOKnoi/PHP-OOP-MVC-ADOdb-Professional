@@ -6,11 +6,11 @@
 ![ADOdb baseline](https://img.shields.io/badge/ADOdb-5.22.12-5C469C)
 ![Course plan](https://img.shields.io/badge/Curriculum-30_lessons-168A68)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-Curriculum_design-orange)
+![Status](https://img.shields.io/badge/Status-Coding_starter-yellow)
 
 หลักสูตรการพัฒนา Web Application และ Database Engineering แบบ Object-Oriented Programming (OOP), Model–View–Controller (MVC), ADOdb และ MySQL ตั้งแต่พื้นฐานการเชื่อมต่อฐานข้อมูล จนถึงการออกแบบ Repository, Transactions, Application Security, Automated Testing และ CI/CD
 
-> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทแล้ว บทเรียนฉบับเต็ม, executable labs, capstone และ CI ยังอยู่ในแผนการพัฒนา ไม่ใช่ release ที่ผ่านการทดสอบแล้ว
+> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทและชุด Coding Starter (24 PHP labs, optional SQL, MVC read-only app, PHPUnit/PHPStan และ CI) แล้ว บทเรียนเต็มและ capstone ยังอยู่ในแผนการพัฒนา ให้ตรวจสอบผล CI จาก Actions
 
 ## เริ่มเรียน
 
@@ -18,6 +18,16 @@
 - [PHP Modern Learning](https://github.com/PhuminDecOKnoi/PHP-Modern-Learning-Ver.1): พื้นฐาน PHP ก่อนเข้าสู่หลักสูตรเฉพาะทาง
 - [ADOdb Official User Guide](https://adodb.org/dokuwiki/doku.php?id=v5:userguide:userguide_index)
 - [ADOdb Reference Manual](https://adodb.org/dokuwiki/doku.php?id=v5:reference:reference_index)
+
+## Coding — Source Code บน GitHub
+
+- [Coding Laboratory: คำอธิบายและลิงก์โค้ดตามบท](docs/CODING.md)
+- [PHP executable examples](examples/) — 24 lab scripts พร้อม Comment ภาษาไทย
+- [Application MVC](app/) — Model, Repository, Service, Controller, View
+- [Front Controller](public/index.php) — read-only HTML/JSON
+- [SQL schema](database/schema.sql) · [PHPUnit tests](tests/) · [CI workflow](.github/workflows/ci.yml)
+
+เริ่มต้นด้วย `composer install` และตั้งค่า DB ฝึกตาม [Coding Lab Instructions](docs/CODING.md) (ห้ามใช้ production data)
 
 ## Course at a glance
 
@@ -89,8 +99,10 @@ flowchart TD
 ## Quality and release roadmap
 
 - [x] เผยแพร่แผนหลักสูตรและ Official Documentation Mapping
-- [ ] จัดทำบทเรียนพร้อม Comment ภาษาไทยและ executable labs ทั้ง 30 บท
-- [ ] สร้าง Schema, MVC capstone และ test fixtures
+- [x] เพิ่ม Coding Starter 24 PHP labs, optional SQL และ source/configuration สำหรับ 26–30
+- [ ] จัดทำบทเรียนเต็มและ executable coverage ทุกหัวข้อ
+- [x] สร้าง Schema, MVC read-only starter และ test fixtures
+- [ ] สร้าง full MVC capstone
 - [ ] ตรวจ PHP lint, PHPUnit, PHPStan, Composer audit และ CI
 - [ ] Release v1.0.0 หลังผ่าน quality gates
 

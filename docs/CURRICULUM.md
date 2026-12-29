@@ -6,7 +6,7 @@
 - ผู้จัดทำหลักสูตร: Phumin Decoknoi (เสนอให้ใช้ชื่อนี้เมื่อเผยแพร่)
 - Repository ที่เสนอ: `PHP-OOP-MVC-ADOdb-Professional`
 - หลักสูตรเชื่อมโยง: [PHP Modern Learning](https://github.com/PhuminDecOKnoi/PHP-Modern-Learning-Ver.1)
-- สถานะ: curriculum blueprint — เผยแพร่แผนหลักสูตรบน GitHub แล้ว; ยังไม่ได้สร้าง source code ครบทั้ง 30 บทหรือทดสอบ CI
+- สถานะ: curriculum blueprint — เผยแพร่แผนหลักสูตรบน GitHub และเริ่มต้น [Coding Laboratory](CODING.md); บทเรียนเต็มและ capstone ยังอยู่ในแผนพัฒนา
 - กลุ่มเป้าหมาย: ผู้รู้ PHP/SQL เบื้องต้นจนถึงนักพัฒนา Intermediate ที่ต้องการขยายสู่ Professional Database Application Engineering
 - ระยะเวลาแนะนำ: 12 สัปดาห์ × 6 ชั่วโมง = 72 ชั่วโมง (30 บท × 2 ชั่วโมง + capstone เพิ่มเติม 12 ชั่วโมง)
 
@@ -340,4 +340,4 @@ Main official index: [ADOdb User Guide](https://adodb.org/dokuwiki/doku.php?id=v
 
 ---
 
-**สถานะ:** เผยแพร่แผนหลักสูตรและมาตรฐานใน repository นี้แล้ว — ยังไม่ได้เขียนครบทุก lesson, รัน lab, หรือสร้าง release จริง
+**สถานะ:** เผยแพร่แผนหลักสูตรและ Coding Starter ใน repository นี้แล้ว — ยังไม่ได้เขียนครบทุก lesson หรือสร้าง release จริง; ผลทดสอบดูจาก GitHub Actions

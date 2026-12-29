@@ -1,0 +1,61 @@
+name: PHP ADOdb Coding Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  php85-mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: local_ci_root_only
+          MYSQL_DATABASE: adodb_learning
+          MYSQL_USER: adodb_student
+          MYSQL_PASSWORD: ci_test_only
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping --silent" --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: adodb_learning
+      DB_USER: adodb_student
+      DB_PASSWORD: ci_test_only
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mysqli, mbstring
+          tools: composer:v2
+          coverage: none
+      - name: Validate and install Composer dependencies
+        run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+          composer audit
+      - name: Initialize demo schema
+        run: MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+      - name: PHP lint
+        run: find app examples public tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Execute teaching labs
+        run: composer labs
+      - name: PHPUnit
+        run: composer test
+      - name: PHPStan
+        run: composer analyse
+      - name: HTTP smoke test
+        run: |
+          php -S 127.0.0.1:8080 -t public >/tmp/adodb-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:8080/ > /tmp/adodb-index.html
+          grep -q 'สมชาย ตัวอย่าง' /tmp/adodb-index.html
+          curl --fail --silent 'http://127.0.0.1:8080/?id=1' | php -r '$x=json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR); exit($x["id"] === 1 ? 0 : 1);'
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=999')" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=0')" = 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/)" = 405
