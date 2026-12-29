@@ -84,6 +84,10 @@ echo $this->view->renderProfiles($this->service->listProfiles());
 
 Expected: HTML มีชื่อสมมติ สมชาย ตัวอย่าง; หากไม่มีแถวจะแสดงข้อความไม่พบข้อมูล. `<script>` ที่เป็นข้อมูลต้องถูก escape เป็นข้อความ ไม่ใช่ HTML tag.
 
+### Single Page MVC (Smarty string resource)
+
+สำหรับตัวอย่างรวม PHP และ Smarty ไว้ในไฟล์เดียว ให้ศึกษา [public/profile.php](../public/profile.php) และ [คู่มือ My Profile](SINGLE-PAGE-PROFILE.md). ตัวอย่างหลักของ repository ยังคงใช้ `.tpl` แยกไฟล์; Single Page เป็นตัวอย่างสำหรับเรียนรู้เท่านั้น.
+
 ## 5. Security & regression
 
 - ใช้ template ที่ผู้พัฒนาเชื่อถือได้เท่านั้น; ไม่รับชื่อไฟล์ template, template source หรือ resource URL จาก request.

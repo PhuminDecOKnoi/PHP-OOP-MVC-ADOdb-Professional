@@ -11,7 +11,7 @@
 
 หลักสูตรการพัฒนา Web Application และ Database Engineering แบบ Object-Oriented Programming (OOP), Model–View–Controller (MVC), ADOdb, Smarty Template Engine และ MySQL ตั้งแต่พื้นฐานการเชื่อมต่อฐานข้อมูล จนถึงการออกแบบ Repository, Transactions, Application Security, Automated Testing และ CI/CD
 
-> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทและชุด Coding Starter (24 PHP labs, optional SQL, MVC read-only app with Smarty, PHPUnit/PHPStan และ CI) แล้ว บทเรียนเต็มและ capstone ยังอยู่ในแผนการพัฒนา ให้ตรวจสอบผล CI จาก Actions
+> **สถานะโครงการ (29 ธันวาคม 2026):** เผยแพร่แผนหลักสูตร 30 บทและชุด Coding Starter (24 PHP labs, optional SQL, MVC read-only app with Smarty, Single Page Profile, PHPUnit/PHPStan และ CI) แล้ว บทเรียนเต็มและ capstone ยังอยู่ในแผนการพัฒนา ให้ตรวจสอบผล CI จาก Actions
 
 ## เริ่มเรียน
 
@@ -29,6 +29,7 @@
 - [Smarty templates](app/Views/templates/) — `.tpl`, template inheritance และ HTML auto-escaping
 - [Smarty Integration Guide](docs/SMARTY.md) — API, ตัวอย่าง Coding และ security
 - [Front Controller](public/index.php) — read-only HTML/JSON
+- [My Profile — Single Page MVC](public/profile.php) — PHP OOP + ADOdb + Smarty ในไฟล์เดียว พร้อม Comment ภาษาไทย · [คู่มือและวิธีรัน](docs/SINGLE-PAGE-PROFILE.md)
 - [SQL schema](database/schema.sql) · [PHPUnit tests](tests/) · [CI workflow](.github/workflows/ci.yml)
 
 เริ่มต้นด้วย `composer install` และตั้งค่า DB ฝึกตาม [Coding Lab Instructions](docs/CODING.md) (ห้ามใช้ production data)
