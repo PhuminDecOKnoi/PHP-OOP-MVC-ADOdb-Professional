@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Services\ProfileService;
+use App\Views\SmartyView;
 use JsonException;
 
 final readonly class ProfileController
 {
-    public function __construct(private ProfileService $service)
+    public function __construct(
+        private ProfileService $service,
+        private SmartyView $view,
+    )
     {
     }
 
     // Controller เตรียมข้อมูลให้ View เท่านั้น ไม่เขียน SQL
     public function index(): void
     {
-        $profiles = $this->service->listProfiles();
-        require __DIR__ . '/../Views/profiles.php';
+        // ส่งผลลัพธ์จาก Service ให้ View Adapter (Smarty) ทำ presentation
+        echo $this->view->renderProfiles($this->service->listProfiles());
     }
 
     /** @throws JsonException */
