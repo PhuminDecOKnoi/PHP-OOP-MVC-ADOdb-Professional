@@ -39,7 +39,9 @@ jobs:
           composer install --no-interaction --prefer-dist
           composer audit
       - name: Initialize demo schema
-        run: MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+        run: |
+          MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/schema.sql
+          MYSQL_PWD="$DB_PASSWORD" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < database/single-page-profile.sql
       - name: PHP lint
         run: find app examples public tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Execute teaching labs
@@ -68,3 +70,20 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=999')" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/?id=0')" = 400
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/)" = 405
+          # Single-page MVC: HTML, prepared SELECT, auto-escape, negative HTTP tests
+          curl --fail --silent -D /tmp/profile-headers.txt 'http://127.0.0.1:8080/profile.php' > /tmp/profile.html
+          grep -Fq 'บุคคล ตัวอย่าง' /tmp/profile.html
+          grep -Fq 'Demo Profile' /tmp/profile.html
+          grep -Fiq 'Content-Security-Policy:' /tmp/profile-headers.txt
+          grep -Fiq 'Cache-Control: no-store' /tmp/profile-headers.txt
+          curl --fail --silent 'http://127.0.0.1:8080/profile.php?id=2' > /tmp/profile-xss.html
+          grep -Fq 'Escaping &amp; Test' /tmp/profile-xss.html
+          grep -Fq '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/profile-xss.html
+          ! grep -Fq '<script>' /tmp/profile-xss.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=999')" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=0')" = 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/profile.php?id=%27%20OR%201%3D1')" = 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST 'http://127.0.0.1:8080/profile.php')" = 405
+          single_compiled="$(find var/smarty/single-page/compile -type f -name '*.php' -print -quit)"
+          test -n "$single_compiled"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080/$single_compiled")" = 404

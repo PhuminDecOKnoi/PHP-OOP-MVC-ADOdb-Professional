@@ -60,6 +60,10 @@ public function find(int $id): ?Profile
 
 Controller ส่งข้อมูลให้ [SmartyView](../app/Views/SmartyView.php) ผ่าน `renderProfiles()`; template แยกเป็น [layout.tpl](../app/Views/templates/layout.tpl) และ [profiles.tpl](../app/Views/templates/profiles.tpl). ดู [Smarty Integration Guide](SMARTY.md) สำหรับโค้ด, API, security และการทดสอบ.
 
+## Coding example: My Profile (Single Page MVC)
+
+[public/profile.php](../public/profile.php) รวม Model, View, Controller และ Bootstrap ไว้ในไฟล์เดียวผ่าน Smarty `string:` resource แต่ยังใช้ Composer dependencies และ MySQL ตามมาตรฐาน repository. ใช้ตาราง `single_page_profiles` แยกจาก MVC starter หลัก; อ่าน [คู่มือการรันและ regression checks](SINGLE-PAGE-PROFILE.md).
+
 ## Coding example: CRUD
 
 ```php
@@ -116,7 +120,7 @@ checkDb($db->execute('DELETE FROM profiles WHERE id = ?', [$id]), 'Delete');
 | 10 | [10-errors-and-debugging.php](../examples/10-errors-and-debugging.php) | Executable CLI lab |
 | 11 | [11-oop-domain-model.php](../examples/11-oop-domain-model.php) | Executable CLI lab |
 | 12 | [12-database-service-di.php](../examples/12-database-service-di.php) | Executable CLI lab |
-| 13 | [13-mvc-controller-view.php](../examples/13-mvc-controller-view.php), [Smarty templates](../app/Views/templates/) | Executable MVC/Smarty CLI lab |
+| 13 | [13-mvc-controller-view.php](../examples/13-mvc-controller-view.php), [Smarty templates](../app/Views/templates/), [Single Page MVC](../public/profile.php) | Executable MVC/Smarty CLI lab + HTTP example |
 | 14 | [14-validation-and-csrf.php](../examples/14-validation-and-csrf.php) | CLI simulation only — not an HTTP form |
 | 15 | [15-repository-and-service.php](../examples/15-repository-and-service.php) | Executable CLI lab |
 | 16 | [16-transactions.php](../examples/16-transactions.php) | Executable CLI lab |
